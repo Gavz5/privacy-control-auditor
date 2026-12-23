@@ -25,16 +25,21 @@ def audit(processes):
         if not isinstance(process, dict):
             raise ValueError("process must be an object")
         identifier = process.get("process_id")
-        if not isinstance(identifier, str) or not identifier.strip() or identifier in seen:
+        identifier=identifier.strip() if isinstance(identifier,str) else ""
+        if not identifier or identifier in seen:
             raise ValueError("process_id must be unique and non-empty")
         seen.add(identifier)
         evidence = process.get("evidence")
         if not isinstance(evidence, dict):
             raise ValueError("evidence must be an object")
+        if set(evidence)-{key for key,_,_ in CONTROLS}:
+            raise ValueError("Unknown evidence control key")
         for key, control, weight in CONTROLS:
             ref = evidence.get(key)
+            placeholder={"n/a","na","none","pending","unknown","-","tbd","not applicable","null"}
+            valid_ref=isinstance(ref,str) and bool(ref.strip()) and ref.strip().casefold() not in placeholder
             status = ("unknown" if key not in evidence else
-                      "documented" if isinstance(ref, str) and ref.strip() else "missing")
+                      "documented" if valid_ref else "missing")
             rows.append(dict(process_id=identifier, control_key=key, control=control,
                              weight=weight, status=status,
                              evidence=ref.strip() if status=="documented" else "",
@@ -48,7 +53,10 @@ def audit(processes):
                    missing=sum(r["status"]=="missing" for r in rows),
                    unknown=sum(r["status"]=="unknown" for r in rows),
                    weighted_documentation_coverage_pct=round(100*(total-gap)/total, 2),
-                   gap_points=gap, total_points=total)
+                   gap_points=gap, total_points=total,
+                   unweighted_documentation_coverage_pct=round(100*sum(r["status"]=="documented" for r in rows)/len(rows),2),
+                   security_gap_count=sum(r["control_key"]=="security" and r["status"]!="documented" for r in rows),
+                   evidence_independently_verified=False, compliance_determined=False)
     return rows, backlog, summary
 
 
