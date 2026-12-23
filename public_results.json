@@ -1,0 +1,65 @@
+{
+  "source": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf",
+  "framework_version": "1.1 (2026-12-08)",
+  "mapped_local_controls": 8,
+  "implementation_controls_assessed": 0,
+  "mapping": [
+    {
+      "local_control": "purpose",
+      "reference_ids": "ID.IM-P5",
+      "review_prompt": "Check whether processing purposes are recorded.",
+      "implementation_evidence": "not assessed",
+      "alignment": "illustrative, partial"
+    },
+    {
+      "local_control": "owner",
+      "reference_ids": "ID.IM-P2",
+      "review_prompt": "Identify data-processing owners and roles.",
+      "implementation_evidence": "not assessed",
+      "alignment": "illustrative, partial"
+    },
+    {
+      "local_control": "minimization",
+      "reference_ids": "CT.DM-P",
+      "review_prompt": "Review whether processing is limited to needed data.",
+      "implementation_evidence": "not assessed",
+      "alignment": "illustrative, partial"
+    },
+    {
+      "local_control": "retention",
+      "reference_ids": "CT.DM-P5",
+      "review_prompt": "Check the disposal process against retention policy.",
+      "implementation_evidence": "not assessed",
+      "alignment": "illustrative, partial"
+    },
+    {
+      "local_control": "access_review",
+      "reference_ids": "PR.AA-P",
+      "review_prompt": "Review identity and access governance.",
+      "implementation_evidence": "not assessed",
+      "alignment": "illustrative, partial"
+    },
+    {
+      "local_control": "security",
+      "reference_ids": "PR.DS-P",
+      "review_prompt": "Review safeguards for data.",
+      "implementation_evidence": "not assessed",
+      "alignment": "illustrative, partial"
+    },
+    {
+      "local_control": "rights",
+      "reference_ids": "CT.DM-P1 / CT.DM-P3 / CT.DM-P4",
+      "review_prompt": "Review access, correction and deletion capabilities.",
+      "implementation_evidence": "not assessed",
+      "alignment": "illustrative, partial"
+    },
+    {
+      "local_control": "transfer",
+      "reference_ids": "ID.IM-P7 / GV.DE-P",
+      "review_prompt": "Review processing locations and external-party risk; partial alignment only.",
+      "implementation_evidence": "not assessed",
+      "alignment": "illustrative, partial"
+    }
+  ],
+  "scope": "Public reference framework, not evidence data, formal legal crosswalk, DPDP/GDPR compliance or certification."
+}
