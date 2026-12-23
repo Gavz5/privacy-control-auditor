@@ -2,7 +2,7 @@
 import json
 from audit import CONTROLS
 
-SOURCE = "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.40.pdf"
+SOURCE = "https://www.nist.gov/system/files/documents/2026/12/08/NIST%20Privacy%20Framework%201.1%20Core.pdf"
 # Table 1 category IDs and Table 2 subcategory IDs; independently authored mapping.
 REFERENCE = {
     "purpose": ("ID.IM-P5", "Check whether processing purposes are recorded."),
