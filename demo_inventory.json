@@ -1,0 +1,39 @@
+[
+  {
+    "process_id": "PAYMENT_EVENT",
+    "evidence": {
+      "purpose": "DEMO-PUR-001",
+      "owner": "DEMO-ROLE-OPS",
+      "minimization": "DEMO-MIN-001",
+      "retention": null,
+      "access_review": "DEMO-ACL-033",
+      "security": "DEMO-SEC-008",
+      "rights": null,
+      "transfer": "DEMO-TRANSFER-NOT-APPLICABLE"
+    }
+  },
+  {
+    "process_id": "CUSTOMER_SUPPORT",
+    "evidence": {
+      "purpose": "DEMO-PUR-002",
+      "owner": "DEMO-ROLE-CX",
+      "minimization": null,
+      "retention": "DEMO-RET-007",
+      "security": null,
+      "rights": "DEMO-RIGHTS-008"
+    }
+  },
+  {
+    "process_id": "ANALYTICS",
+    "evidence": {
+      "purpose": "DEMO-PUR-003",
+      "owner": "DEMO-ROLE-DA",
+      "minimization": "DEMO-MIN-003",
+      "retention": "DEMO-RET-003",
+      "access_review": "DEMO-ACL-017",
+      "security": "DEMO-SEC-009",
+      "rights": "DEMO-RIGHTS-009",
+      "transfer": null
+    }
+  }
+]
